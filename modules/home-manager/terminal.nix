@@ -208,7 +208,7 @@ in
         helm-ls
         unstable.herdr-core
         jq
-        kubectl
+        (lib.hiPrio kubectl)
         kubernetes-helm
         lua-language-server
         markdownlint-cli2
@@ -240,7 +240,7 @@ in
         yamllint
         zk
       ])
-      ++ lib.optionals pkgs.stdenv.isLinux (
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
         with pkgs;
         [
           unstable.herdr-desktop

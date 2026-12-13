@@ -12,7 +12,7 @@
     terminal.enable = true;
   };
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   programs.ghostty = {
     package = lib.mkForce null;

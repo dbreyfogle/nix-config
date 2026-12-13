@@ -10,26 +10,26 @@ let
   systemToPlatform = {
     "x86_64-linux" = {
       name = "linux_amd64";
-      hash = "sha256-Oamoi1NG7jyxOc+Ej+HsOKY3ZtHzgoGqxiwPXrZMabA=";
+      hash = "sha256-b2MXx+r1a5SZK7vney4AJPXw2b8mFc2Qe7vEm02h1PU=";
     };
     "aarch64-linux" = {
       name = "linux_arm64";
-      hash = "sha256-3a7QsHjiDjxy4InEbY2VVk9IVagzhctlsCoAGOIyjM4=";
+      hash = "sha256-+cKreaiNTPrlXyq2xQrTN01xc9NJf0yW8Petqg9iEQQ=";
     };
     "x86_64-darwin" = {
       name = "darwin_amd64";
-      hash = "sha256-Vs6unY6xqcum7m2U5A/+zqrOW/fB03HrVvzzMa29tYg=";
+      hash = "sha256-Yk4215M6T5rxnR081T4tIpE/JGakXU145+Lc+LgvhPE=";
     };
     "aarch64-darwin" = {
       name = "darwin_arm64";
-      hash = "sha256-cNklZevypX9sQaXI5w6VweQkkz2JsJIm9Lqdm/Xun7w=";
+      hash = "sha256-0+pDzZg5KbHWKN7SI9UrC+F92QpXUFUU7fASA5gzlOI=";
     };
   };
   platform = systemToPlatform.${system} or throwSystem;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "astro-cli";
-  version = "1.48.0";
+  version = "1.48.1";
 
   src = fetchurl {
     url = "https://github.com/astronomer/astro-cli/releases/download/v${finalAttrs.version}/astro_${finalAttrs.version}_${platform.name}.tar.gz";

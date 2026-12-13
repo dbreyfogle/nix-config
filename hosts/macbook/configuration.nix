@@ -16,7 +16,7 @@ in
     homebrew.enable = true;
   };
 
-  system.stateVersion = 6;
+  system.stateVersion = 7;
   system.primaryUser = username;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
