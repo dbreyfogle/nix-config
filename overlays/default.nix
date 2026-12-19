@@ -15,4 +15,26 @@ final: prev: {
         [ "--enable-features=" ] [ "--enable-features=TouchpadOverscrollHistoryNavigation," ]
         (oldAttrs.preFixup or "");
   });
+
+  # Rename nvim.desktop to org.neovim.nvim.desktop for unstable neovim (0.13.0+)
+  wrapNeovimUnstable =
+    neovim-unwrapped:
+    let
+      desktopFileName =
+        if prev.lib.versionAtLeast (prev.lib.getVersion neovim-unwrapped) "0.13" then
+          "org.neovim.nvim.desktop"
+        else
+          "nvim.desktop";
+    in
+    wrapperArgs:
+    let
+      wrapped = prev.wrapNeovimUnstable neovim-unwrapped wrapperArgs;
+    in
+    wrapped.overrideAttrs (oldAttrs: {
+      postBuild =
+        prev.lib.replaceStrings
+          [ "share/applications/nvim.desktop" ]
+          [ "share/applications/${desktopFileName}" ]
+          (oldAttrs.postBuild or "");
+    });
 }
