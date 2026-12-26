@@ -65,7 +65,6 @@ in
     "syncthing-app"
     "tailscale-app"
     "virtualbuddy"
-    "visual-studio-code"
     "vlc"
     "zoom"
   ];

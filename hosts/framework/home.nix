@@ -22,7 +22,6 @@
     slack
     sshfs
     vlc
-    vscode
     zoom-us
   ];
 

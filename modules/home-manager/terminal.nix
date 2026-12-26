@@ -97,7 +97,6 @@ in
           ".DS_Store"
           ".envrc"
           ".direnv/"
-          ".vscode/"
         ];
         settings = {
           user = {
