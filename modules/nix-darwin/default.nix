@@ -42,7 +42,7 @@
   system.startup.chime = false;
 
   system.defaults = {
-    ".GlobalPreferences"."com.apple.mouse.scaling" = 1.0;
+    ".GlobalPreferences"."com.apple.mouse.scaling" = 1.5;
     ".GlobalPreferences"."com.apple.sound.beep.sound" = "/System/Library/Sounds/Pop.aiff";
 
     CustomUserPreferences = {
