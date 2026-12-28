@@ -91,7 +91,7 @@
 
     dock = {
       autohide = true;
-      expose-group-apps = true;
+      expose-group-apps = false;
       launchanim = false;
       magnification = false;
       mineffect = "scale";
