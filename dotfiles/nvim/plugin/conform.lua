@@ -18,7 +18,7 @@ require("conform").setup({
     python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
     sql = { "sqlfluff_format" },
     terraform = { "tofu_fmt" },
-    toml = { "taplo" },
+    toml = { "tombi" },
     yaml = { "prettier" },
   },
 

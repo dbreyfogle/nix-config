@@ -226,10 +226,10 @@ in
         shfmt
         sqlfluff
         stylua
-        taplo
         tldr
         tofu-ls
         tokei
+        tombi
         tree-sitter
         uv
         vale
