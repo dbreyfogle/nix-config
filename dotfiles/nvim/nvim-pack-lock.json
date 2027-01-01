@@ -22,7 +22,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "fzf-lua": {
-      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+      "rev": "1811a714f11a35071abefdcdc5960b49ad12172c",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "gitsigns.nvim": {
@@ -42,7 +42,7 @@
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "nvim-autopairs": {
-      "rev": "3172f40c16563db871a58f20d205c710ad782311",
+      "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
       "src": "https://github.com/windwp/nvim-autopairs"
     },
     "nvim-lint": {
@@ -50,19 +50,19 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "4a70d93bc331b7f6625072a3a688b3c2fffe0189",
+      "rev": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-ts-autotag": {
-      "rev": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
+      "rev": "1d0a655cbb22cfd01d489bf95e990b40d075b477",
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
     "nvim-web-devicons": {
-      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
+      "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "oil.nvim": {
@@ -74,11 +74,11 @@
       "src": "https://github.com/hiphish/rainbow-delimiters.nvim"
     },
     "schemastore.nvim": {
-      "rev": "064cb654c6b7557de0a93f0c9a19a73ec6c0c97d",
+      "rev": "1b20a98e6d95d2c1f9bb486417e5de1a3ff64296",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "undotree": {
-      "rev": "6fa6b57cda8459e1e4b2ca34df702f55242f4e4d",
+      "rev": "30e9705897f3c4a58a883f5350eaa6c36179d7ac",
       "src": "https://github.com/mbbill/undotree"
     },
     "vim-dadbod": {
@@ -90,7 +90,7 @@
       "src": "https://github.com/kristijanhusak/vim-dadbod-completion"
     },
     "vim-dadbod-ui": {
-      "rev": "0295f0360f9f6eace055a4897e1b288ac1a6722d",
+      "rev": "50d138979ff58fc5c4a7ab756292e43f819ab4eb",
       "src": "https://github.com/kristijanhusak/vim-dadbod-ui"
     },
     "vim-fugitive": {
@@ -106,7 +106,7 @@
       "src": "https://github.com/tpope/vim-surround"
     },
     "zk-nvim": {
-      "rev": "054a121d262a11f2e76a3966e14815141f0b6174",
+      "rev": "79c43e0289bef3a2e4bc599ad45e0f4b83d3b449",
       "src": "https://github.com/zk-org/zk-nvim"
     }
   }
