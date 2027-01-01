@@ -2,9 +2,10 @@
 description: Call Exa Contents directly with cURL or raw HTTP. Use when an agent already has URLs and needs POST /contents without an SDK for extracted text, highlights, summaries, links, image links, subpages, freshness-controlled crawling, or per-URL status handling.
 metadata:
     github-path: skills/exa-contents
-    github-ref: refs/tags/v2026.11.06-a0c2df8
+    github-ref: refs/tags/v2026.12.23-fc654bf
     github-repo: https://github.com/exa-labs/agent-skills
-    github-tree-sha: 35250a234db5eeb239c904924835bc53b83017d5
+    github-repo-id: "1287779992"
+    github-tree-sha: b16f49d73685b23ef80a66aa200cd903ad4483e1
 name: exa-contents
 ---
 # Exa Contents
@@ -65,7 +66,7 @@ Use this endpoint for known-URL extraction. If the agent needs discovery or rank
 | `text` | boolean or object | No | - | Return full page text as markdown. Object form supports `maxCharacters`, `includeHtmlTags`, `verbosity`, `includeSections`, and `excludeSections`. |
 | `highlights` | boolean or object | No | - | Return key excerpts. Prefer `true` for agent workflows unless a custom focus is needed. |
 | `summary` | boolean or object | No | - | Return per-page LLM summaries. Use when the caller wants Exa-side compression or structured extraction. |
-| `maxAgeHours` | integer | No | - | Freshness control. `0` always live crawls; `-1` uses cache only; omit for default cache-first behavior with crawl fallback. |
+| `maxAgeHours` | integer | No | - | Freshness control. Omit to use a cached copy of any age, fetching live only when there is none. `0` fetches live. A positive value uses cached content newer than that many hours, otherwise fetches live. If the fetch fails, Exa can return an older cached copy. `-1` uses cache only. |
 | `livecrawlTimeout` | integer | No | `10000` | Timeout for live crawling in milliseconds. Use `10000` to `15000` for most freshness-sensitive calls. |
 | `subpages` | integer | No | `0` | Number of linked subpages to crawl from each URL. |
 | `subpageTarget` | string or string[] | No | - | Terms used to prioritize which subpages matter, such as `["api", "reference", "pricing"]`. |
@@ -79,7 +80,7 @@ Use this endpoint for known-URL extraction. If the agent needs discovery or rank
 | --- | --- | --- | --- |
 | `maxCharacters` | integer | - | Character limit for returned text. Use this instead of `tokensNum`. |
 | `includeHtmlTags` | boolean | `false` | Preserve HTML tags in output. |
-| `verbosity` | string | `compact` | `compact`, `standard`, or `full`. Pair fresh section-aware extraction with `maxAgeHours: 0`. |
+| `verbosity` | string | `compact` | `compact`, `standard`, or `full`. Applies to pages with section structure, whether cached or fetched live. It does not need `maxAgeHours: 0`. |
 | `includeSections` | string[] | - | Only include selected sections: `header`, `navigation`, `banner`, `body`, `sidebar`, `footer`, `metadata`. |
 | `excludeSections` | string[] | - | Exclude selected sections from the same section list. |
 
@@ -117,9 +118,9 @@ Use `maxAgeHours` as the normative freshness control.
 
 | Value | Behavior |
 | --- | --- |
-| omitted | Use default cache-first behavior with crawl fallback when needed. |
-| positive integer | Use cache if it is less than N hours old, otherwise live crawl. |
-| `0` | Always live crawl. Highest freshness, higher latency. |
+| omitted | A cached copy of any age when one exists, live crawl only when there is none. |
+| positive integer | Cache up to that age, else live crawl. If the live crawl fails, Exa can return an older cached copy. |
+| `0` | Live crawl, reusing a copy fetched in the last 60 seconds. Higher latency. |
 | `-1` | Cache only. Fastest, but fails if no cached content exists. |
 
 Set `livecrawlTimeout` when live crawling should not block past a fixed budget.
